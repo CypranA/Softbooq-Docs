@@ -75,6 +75,7 @@
         "erp/phone",
         "erp/messages",
         "erp/teamchat",
+        "erp/lists",
         "erp/finance",
         "erp/books-health",
         "erp/month-end",
