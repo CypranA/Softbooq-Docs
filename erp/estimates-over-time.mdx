@@ -1,0 +1,74 @@
+---
+title: Provisions, development costs and revenue over time
+description: Three month-end steps for costs and income that do not belong to one day, each with an example and the rule behind it
+icon: scale-balanced
+---
+
+Most costs and most income belong to one month. These three do not. You find them as steps in **Finance → Accounting → Month end**. If a step is empty and you do not know the case it describes, you can leave it.
+
+They are for books that count income and costs when they arise. If your books count money on the day it is paid, there is nothing to spread.
+
+## Provisions
+
+Money you expect to owe but cannot date or size exactly yet, such as a warranty or a court case. The cost is counted now, in the month that caused it, not in the month you pay.
+
+**Example.** You sold 200 heaters in October with a two-year warranty. From experience you expect repairs of €3,000.
+
+| Step | What you do | Costs this month | Still set aside |
+|------|-------------|------------------|-----------------|
+| October | **New provision**, expected cost €3,000 | €3,000 | €3,000 |
+| February | A repair costs €1,200: **Utilise** | €0 | €1,800 |
+| June | You now expect less, €2,500 in all: **Revise estimate** | -€500 | €1,300 |
+| Later | The warranty has ended: **Release** | -€1,300 | €0 |
+
+If the amount is a range, Softbooq shows what it will record before you create anything.
+
+**The rule behind it**
+
+- **IFRS, IAS 37 paragraphs 14 and 36 to 39:** record it when you have an obligation from something that already happened, a payment is probable and the amount can be estimated reliably. Record your best estimate. If every amount in a range is equally likely, use the middle.
+- **Germany, HGB § 249 and § 253:** uncertain liabilities must be set aside, at the amount needed to settle them in sound business judgement. If more than a year remains, the amount is discounted. Softbooq records the amount you enter, so enter the discounted one. You may release a provision only when its reason has gone.
+- **United States, ASC 450-20:** record a loss when it is probable and can be reasonably estimated.
+
+## Development costs
+
+What it costs to develop your own product or software, spread over the years you use it.
+
+**Example.** Developing your own ordering app cost €60,000 and you expect to use it for five years. Choose **Capitalise costs** and enter 60 months. Instead of €60,000 in one month, the profit and loss shows €1,000 a month for 60 months. After the first year, €48,000 is still on the balance sheet.
+
+Research, meaning the search for new knowledge before you know what to build, is always a cost at once.
+
+**The rule behind it**
+
+- **IFRS, IAS 38 paragraphs 54 and 57:** research is a cost when it arises. Development must be put on the balance sheet once you can show all six points in the form, and not before.
+- **Germany, HGB § 248(2) and § 255(2a):** you may choose to. Brands, print titles, publishing rights and customer lists you made yourself are excluded. If research and development cannot be told apart, nothing goes on the balance sheet. If the years of use cannot be estimated reliably, § 253(3) sets ten.
+- **United States, ASC 730-10:** research and development are a cost when they arise. Softbooq then does not offer to put them on the balance sheet.
+
+## Revenue over time
+
+Income from a subscription or service contract, counted month by month as you earn it.
+
+**Example.** On 1 January a customer takes a support plan for the year, €1,200 before tax. You earn about €100 each month, not €1,200 in January. At the end of March about €300 is income, and about €900 is still owed to the customer as service.
+
+If you send the invoice from Softbooq, tick **Spread this income over a period** on the invoice and leave this step alone. A **New schedule** here is for income that has no such invoice. Doing both counts the income twice.
+
+For projects, choose **As stages complete**: each contract milestone you complete releases its own value.
+
+**The rule behind it**
+
+- **IFRS, IFRS 15 paragraph 35:** income is counted over time when, for example, the customer uses the service while you provide it.
+- **Germany, HGB § 250(2):** money received before the year end for a set time after it is not yet income. It is shown on the balance sheet as deferred income.
+
+## Not sure which rule applies to you?
+
+Ask your accountant. The standard your company follows is in your accounting settings, and Softbooq uses it to decide what it offers.
+
+## See also
+
+<CardGroup cols={2}>
+  <Card title="Closing the month" icon="calendar-check" href="/erp/month-end">
+    The checklist before you close.
+  </Card>
+  <Card title="Finance" icon="chart-pie" href="/erp/finance">
+    Invoices, bills and the books.
+  </Card>
+</CardGroup>

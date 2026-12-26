@@ -79,6 +79,7 @@
         "erp/finance",
         "erp/books-health",
         "erp/month-end",
+        "erp/estimates-over-time",
         "erp/crm",
         "erp/sales",
         "erp/deliveries",
