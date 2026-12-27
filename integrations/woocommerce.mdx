@@ -42,6 +42,8 @@ Each run brings in up to 5,000 products, 5,000 orders and 5,000 customers. For a
 
 Your store tells Softbooq about each change as it happens, and Softbooq also checks every 6 hours so nothing is missed. **Resync all stock to WooCommerce** sends every product's stock again, which is useful after a large stock count.
 
+To stop the messages from your store for a while, open **WooCommerce → Settings → Advanced → Webhooks** and set the webhooks named **Softbooq ERP** to **Paused**. Softbooq leaves a paused webhook alone, and changes then arrive with the check every 6 hours. A webhook set to **Disabled** does not stay off: WooCommerce does the same after repeated failed deliveries, so Softbooq makes a new one. To stop everything, disconnect the store in Softbooq.
+
 ### How order statuses arrive
 
 | In WooCommerce | In Softbooq |
