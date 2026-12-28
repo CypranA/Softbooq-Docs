@@ -5,7 +5,7 @@ description: Send your invoices to the accounting tool your accountant uses
 icon: file-invoice
 ---
 
-If your accountant works in Lexware Office, Pennylane, Zoho Books, sevdesk or Moneybird, Softbooq can send your invoices there. With Lexware Office, Pennylane and Zoho Books it also brings back customers and payments, so an invoice paid there is marked paid in Softbooq. For Xero, see [Xero](/integrations/xero).
+If your accountant works in Lexware Office, Pennylane, Zoho Books, sevdesk or Moneybird, Softbooq can send your invoices there. From all of them it brings back payments, so an invoice paid there is marked paid in Softbooq. From Lexware Office, Pennylane and Zoho Books it also brings back customers. For Xero, see [Xero](/integrations/xero).
 
 <Note>
   **Coming soon.** DATEV and QuickBooks Online show **Coming soon** in Settings and cannot be connected yet. The DATEV row below shows what it will do.
@@ -21,13 +21,15 @@ They are all in **Settings → Integrations**, under **Accounting**. You need to
 | Lexware Office | Paste an **API key** | Yes | Yes | Yes |
 | Pennylane | Paste an **API token** | Yes | Yes | Yes |
 | Zoho Books | Sign in to Zoho | Yes | Yes | Yes |
-| sevdesk | Paste an **API token** | Yes | No | No |
-| Moneybird | Paste a **Personal API token** | Yes | No | No |
+| sevdesk | Paste an **API token** | Yes | No | Yes |
+| Moneybird | Paste a **Personal API token** | Yes | No | Yes |
 | DATEV | Request access, then sign in to DATEV | Yes | No | No |
 
 Customers coming back are matched to your existing customers by email, in any case. If two of your customers share that email, the contact is left for you to pair rather than guessed. An employee's payee record is never matched. Anyone new becomes a customer in Softbooq. A payment coming back is recorded on the Softbooq invoice and posted to your books; once all of it is paid, the invoice is **Paid**.
 
-With Lexware Office, Pennylane and Zoho Books, a part payment is recorded as a part payment, on the day it was paid. A discount, a credit note or a write-off there is not money: nothing is recorded for it, and you are told what is still open here. If a payment is taken back there, Softbooq changes nothing by itself and tells the people who manage your finances. A part payment in Pennylane on an invoice that is not in euros is not recorded, because Pennylane does not say how much came in that currency: you are told, and record it on the invoice.
+A part payment is recorded as a part payment, on the day it was paid. A discount, a credit note or a write-off there is not money: nothing is recorded for it, and you are told what is still open here. If a payment is taken back there, Softbooq changes nothing by itself and tells the people who manage your finances. A payment that falls in a closed period or in a VAT return already filed is not booked either: you are told, and record it on a day that is still open. A part payment in Pennylane on an invoice that is not in euros is not recorded, because Pennylane does not say how much came in that currency: you are told, and record it on the invoice. The same goes for any payment in Lexware Office or sevdesk on such an invoice.
+
+sevdesk names one paid amount and one day for each invoice. If two payments arrive there between two runs, they are recorded here as one, on the day sevdesk names.
 
 ## How an invoice arrives in Pennylane
 
