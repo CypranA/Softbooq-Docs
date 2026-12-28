@@ -1,14 +1,14 @@
 ---
-title: lexoffice, sevdesk and MoneyBird
+title: Lexware Office, Pennylane, Zoho Books, sevdesk and MoneyBird
 sidebarTitle: Other accounting tools
 description: Send your invoices to the accounting tool your accountant uses
 icon: file-invoice
 ---
 
-If your accountant works in lexoffice, sevdesk or MoneyBird, Softbooq can send your invoices there. With lexoffice it also brings back customers and payments, so an invoice paid in lexoffice is marked paid in Softbooq. For Xero, see [Xero](/integrations/xero).
+If your accountant works in Lexware Office, Pennylane, Zoho Books, sevdesk or MoneyBird, Softbooq can send your invoices there. With Lexware Office, Pennylane and Zoho Books it also brings back customers and payments, so an invoice paid there is marked paid in Softbooq. For Xero, see [Xero](/integrations/xero).
 
 <Note>
-  **Coming soon.** Pennylane, Zoho Books, DATEV and QuickBooks Online show **Coming soon** in Settings and cannot be connected yet. Their rows below show what they will do.
+  **Coming soon.** DATEV and QuickBooks Online show **Coming soon** in Settings and cannot be connected yet. The DATEV row below shows what it will do.
 </Note>
 
 
@@ -18,28 +18,49 @@ They are all in **Settings → Integrations**, under **Accounting**. You need to
 
 | Tool | How you connect | Sends invoices | Brings back customers | Brings back payments |
 |------|-----------------|:--------------:|:---------------------:|:--------------------:|
-| lexoffice | Paste an **API Key** | Yes | Yes | Yes |
-| Pennylane | Paste a **Personal Access Token** | Yes | Yes | Yes |
+| Lexware Office | Paste an **API key** | Yes | Yes | Yes |
+| Pennylane | Paste an **API token** | Yes | Yes | Yes |
 | Zoho Books | Sign in to Zoho | Yes | Yes | Yes |
-| sevdesk | Paste an **API Token** | Yes | No | No |
-| MoneyBird | Paste a **Personal Access Token** | Yes | No | No |
+| sevdesk | Paste an **API token** | Yes | No | No |
+| MoneyBird | Paste a **Personal API token** | Yes | No | No |
 | DATEV | Request access, then sign in to DATEV | Yes | No | No |
 
-Customers coming back are matched to your existing customers by email, in any case. If two of your customers share that email, the contact is left for you to pair rather than guessed. An employee's payee record is never matched. Anyone new becomes a customer in Softbooq. A payment coming back marks the Softbooq invoice **Paid** and posts it to your books.
+Customers coming back are matched to your existing customers by email, in any case. If two of your customers share that email, the contact is left for you to pair rather than guessed. An employee's payee record is never matched. Anyone new becomes a customer in Softbooq. A payment coming back is recorded on the Softbooq invoice and posted to your books; once all of it is paid, the invoice is **Paid**.
+
+With Pennylane and Zoho Books, a part payment is recorded as a part payment. If a payment is taken back there, Softbooq changes nothing by itself and tells the people who manage your finances. A part payment in Pennylane on an invoice that is not in euros is not recorded, because Pennylane does not say how much came in that currency: you are told, and record it on the invoice.
+
+## How an invoice arrives in Pennylane
+
+Pennylane receives the invoice as you issued it: your PDF, your number, your amounts and a VAT code for each line. It does not write an invoice of its own. If a different invoice with the same number is already there, nothing is sent and you are told. An invoice whose PDF could not be made waits for the next push.
+
+- **0% VAT**: Pennylane has several codes for it, for example for exempt sales or sales abroad. Choose the right one under **Tax Codes** first. Until then these invoices wait.
+- **Address**: Pennylane needs a street, a postcode, a city and a country for each customer, and a first and last name for a person.
+
+## How an invoice arrives in MoneyBird
+
+MoneyBird receives the invoice as you issued it: your PDF, your number and your amounts. It does not write an invoice of its own. If another program already brought in an invoice with the same number on that day, nothing is sent and you are told. If MoneyBird works out another total than yours, you are told both figures.
+
+- **VAT rate**: each line goes out with MoneyBird's sales rate of the same percentage. If MoneyBird has two of them, for example two for 0%, mark the right one as **Default** under **Tax Codes**. Until then these invoices wait.
+- **Reverse charge**: an invoice with reverse charge goes out with the 0% rate you mark as **Reverse charge** under **Tax Codes**. Until you mark one, it waits. With a single 0% rate, Softbooq suggests it and you save it.
+- **Sales account**: a cost centre can stand for one. See [Tax codes and cost centres](#tax-codes-and-cost-centres).
+
+## Which customer an invoice goes to
+
+An invoice goes to the customer in the accounting tool that has exactly the same email address. If two share it, the name decides. If that does not settle it either, the invoice waits and you are told. If nobody there has the address, Softbooq adds the customer.
 
 ## Connect a tool with a key
 
-lexoffice, Pennylane, sevdesk and MoneyBird connect with a key you create in that tool.
+Lexware Office, Pennylane, sevdesk and MoneyBird connect with a key you create in that tool.
 
 <Steps>
   <Step title="Create the key in the accounting tool">
-    - **lexoffice**: Einstellungen → Public API
-    - **Pennylane**: Settings → API → Personal access tokens
-    - **sevdesk**: Settings → User → API token (32 characters)
-    - **MoneyBird**: Settings → API tokens
+    - **Lexware Office**: you need Lexware Office XL. Erweiterungen → Weitere Apps → Public API, then "API-Schlüssel erstellen". The permissions of a key cannot be changed later, and a key is valid for up to 24 months.
+    - **Pennylane**: you need the Essentiel plan or higher and the role of executive or accountant. Management → Settings → Connectivity → Developers, then "Generate an API Token". Under API V2, choose "Read and write".
+    - **sevdesk**: Erweiterungen → Integrationen, then "Einblenden" beside "API-Token für Integrationen".
+    - **MoneyBird**: open moneybird.com/user/applications/new, create a personal API token and tick sales invoices.
   </Step>
   <Step title="Open its tile in Settings → Integrations">
-    Choose **Connect lexoffice** (or Pennylane, sevdesk, MoneyBird), paste the key and confirm. The key is stored encrypted.
+    Choose **Connect Lexware Office** (or Pennylane, sevdesk, MoneyBird), paste the key and confirm. The key is stored encrypted. If the tool refuses it, the message says why: the key itself, a permission it lacks, or your plan there.
   </Step>
   <Step title="Choose Test connection">
     It confirms the key works. To change a key later, choose **Disconnect** and connect again with the new one.
@@ -63,18 +84,23 @@ Nothing moves straight after connecting. Invoices go across:
 
 The first time, Softbooq sends invoices dated in the last 90 days. After that it sends new ones. Each invoice is sent once, and each run sends up to 100, oldest first. Credit notes are not sent.
 
-With lexoffice, Pennylane and Zoho Books, the nightly run also brings back payments and customers. You can do that yourself at any time with **Pull payments** and **Sync contacts**.
+With Lexware Office, Pennylane and Zoho Books, the nightly run also brings back payments and customers. You can do that yourself at any time with **Pull payments** and **Sync contacts**.
 
 ## Tax codes and cost centres
 
-Under each panel, **Integration Mappings** has **Tax Codes** and **Cost Centers** tabs: choose which code in the accounting tool each Softbooq tax rate and cost centre becomes, then **Save mappings**.
+Under each panel, **Integration Mappings** has **Tax Codes** and **Cost Centers** tabs: choose which code in the accounting tool each Softbooq tax rate and cost centre becomes, then **Save mappings**. They appear once the tool is connected.
+
+- **Reverse charge with Pennylane and Lexware Office**: mark one code for goods and one for services under **Tax Codes**. Until then, invoices with reverse charge wait. If an invoice does not say which of the two it is, open it: it asks **Goods or services?** Lexware Office takes only one of the two on an invoice.
+- **Two codes for one rate**: mark the one to use as **Default**. Without it, invoices with that rate wait.
+- **Pennylane and MoneyBird**: a cost centre stands for a sales account, and its invoice lines are booked there. Each cost centre can have one account.
+- **Lexware Office, sevdesk and Zoho Books** do not take cost centres on invoices. The default cost centre you choose applies in Softbooq only.
 
 ## When something does not go across
 
 - The panel shows the last error in red under **Invoice push**, and the tile shows **Error**.
 - Your Dashboard lists each record that could not be sent and why, with buttons to **Open integration**, **Open mappings** or **Reconnect**. Correct the record and send it again.
 
-If **Test connection** says **Saved key is no longer valid - reconnect.**, the key was revoked or expired in the accounting tool: disconnect and connect again with a new key.
+If **Test connection** says that the tool refused the key, the key was revoked or has ended there: disconnect and connect again with a new one.
 
 ## Disconnect
 
