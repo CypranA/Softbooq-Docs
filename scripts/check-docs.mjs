@@ -90,7 +90,7 @@ const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const pages = walk(ROOT, '.mdx');
 const problems = [];
 let images = 0, steps = 0, soonNamed = 0;
-const EXTERNAL = /^(WooCommerce|Shopify|Xero|HubSpot|Trello|Jira|Confluence|Asana|Linear|Microsoft|Azure|Entra|Intune|Jamf|Google|Stripe|Wise|Revolut|lexoffice|Pennylane|sevdesk|MoneyBird|Zoho|Personio|Salesforce|Pipedrive|Airalo|Enable Banking)\b/;
+const EXTERNAL = /^(WooCommerce|Shopify|Xero|HubSpot|Trello|Jira|Confluence|Asana|Linear|Microsoft|Azure|Entra|Intune|Jamf|Google|Stripe|Wise|Revolut|lexoffice|Pennylane|sevdesk|Moneybird|Zoho|Personio|Salesforce|Pipedrive|Airalo|Enable Banking)\b/;
 const SKIP =/^(N|\.\.\.|[A-Z]{2,}|.*\.(com|json|md)|<.*>)$/;
 for (const p of pages) {
   const rel = path.relative(ROOT, p).replace(/\\/g, '/');

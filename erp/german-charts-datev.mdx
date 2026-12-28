@@ -53,12 +53,36 @@ What the file carries:
 - **Your DATEV numbers**, the consultant number and the client number, so your adviser's DATEV files the batch under the right client.
 - **Automatic accounts.** DATEV calculates the VAT itself on the accounts its charts mark AM or AV, such as 8400 Erlöse 19 % or 3400 Wareneingang 19 %. Your entries already carry their VAT on its own line, so every booking that touches one of those accounts, on either side, carries the key `40`, and DATEV does not add the VAT a second time. The VAT accounts themselves are not automatic accounts and carry no key.
 - **Cost centres**, where an entry has one.
+- **The document's number** in Belegfeld 1, the field DATEV uses to match a payment to its invoice. An invoice, its payments, refunds and credit notes carry the invoice's number. A supplier's bill and its payments carry the number the supplier put on it. A credit note's own number opens the booking text.
+- **The due date** of an invoice or a bill, in Belegfeld 2.
+- **Softbooq's entry number**, on every line, in the information field `Softbooq-Buchung`.
+
+Some entries have Softbooq's entry number in Belegfeld 1 instead: an entry without an invoice or bill, such as an expense or a payroll run; one bank transfer that pays several invoices; and two bills from different suppliers with the same number, so that DATEV cannot take one for the other. DATEV accepts only letters, digits and `$ & % * + - /` in this field, so other characters in your invoice numbers are left out.
+
+Until the end of December 2026, Belegfeld 1 always held Softbooq's entry number. Files your adviser has already imported keep those numbers. The first time you export after the change, Softbooq says so.
+
+### An account for each customer and supplier
+
+By default, every invoice is booked on the collective account for receivables and every bill on the one for payables, such as 1400 and 1600 on SKR03. If your adviser wants to follow open items per customer, switch on **Number customer & supplier accounts** in the Finance settings (the gear), under **Customer & supplier account numbers**.
+
+The export is then a ZIP with two files:
+
+1. `EXTF_1_Debitoren_Kreditoren`, the customers and suppliers whose accounts appear in the period: number, name, address, country, VAT id and email. It holds names and addresses of private customers too, so send it only to your adviser. Your adviser imports this file first.
+2. `EXTF_2_Buchungsstapel`, the bookings, now on those accounts.
+
+- **Whoever has no number yet gets one** when you export. Giving numbers needs the permission to manage finance.
+- **DATEV takes five digits**: customers from 10000 to 69999, suppliers from 70000 to 99999. Bookings of anyone with another number stay on the collective account, and Softbooq tells you how many.
+- **One entry about several customers or suppliers** stays on the collective account.
+- **Two bills from different suppliers with the same number** both keep that number, because each supplier has an account.
+- **Start on the first day of a fiscal year.** DATEV does not settle an invoice that is already on the collective account with a payment on the customer's own account. If you switch during the year, export the whole year again and tell your adviser.
+
+Softbooq follows DATEV's published description for the second file, and it has not been imported into a real DATEV yet. Ask your adviser for one test import.
 
 ### Your DATEV numbers
 
 Enter your adviser's consultant number (Beraternummer, 4 to 7 digits) and your client number (Mandantennummer, 1 to 5 digits) in the Finance settings (the gear), under **Accounting → Numbers & thresholds → DATEV numbers**. If either is missing when you export, Softbooq says so before the download: you can add them first, or download anyway and tell your adviser which client the file is for.
 
-An entry with more than two sides, a payroll run for one, comes through as one line per account, held together by its document number.
+An entry with more than two sides, a payroll run for one, comes through as one line per account, held together by Softbooq's entry number in Belegfeld 1.
 
 The same file is in the records you can download for your workspace in **Settings → Billing**.
 
