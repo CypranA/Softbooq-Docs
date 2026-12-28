@@ -9,11 +9,11 @@ Two reports sort your VAT return the way the tax office asks for it:
 - **UStVA by box number (Kennzahlen)**: the German VAT pre-return, each figure in its box. For workspaces in Germany.
 - **OSS return**: your sales to consumers in other EU countries that were taxed at their country's rate, by country and rate. For workspaces in the EU.
 
-Both are in **Reports → Financial statements**, for anyone who can see Reports. Every figure comes from your [VAT return](/erp/vat-return) for the same period, so the three always agree. Softbooq prepares these figures; it does not file them for you. **Export** gives each one as a CSV or a PDF, for your own filing or for your tax adviser.
+Both are in **Finance → Accounting → Tax filings**, beside the return itself. The UStVA is there on every plan, the OSS return on plans with Reports. Every figure comes from your [VAT return](/erp/vat-return) for the same period, so the three always agree. Softbooq prepares these figures; it does not file them for you. **Download CSV** and **Download PDF** give you each one, for your own filing or for your tax adviser.
 
 ## The UStVA by box number
 
-Open **Reports → Financial statements → UStVA by box number (Kennzahlen)** and choose the year, then **Quarterly** or **Monthly** and the period. It opens on the current quarter.
+Open **Finance → Accounting → Tax filings**, choose **UStVA by box number (Kennzahlen)**, then the year and a month or quarter. It opens on the current quarter, or on the current month if you file monthly.
 
 Each document of the period lands in exactly one box, or in one list of things waiting for you. Figures are in euros and cents.
 
@@ -42,6 +42,16 @@ Some documents need one answer from you before they belong in a box. Until then 
 - **Zero-rated sales to check.** Sales at 0 % to a customer in Germany, or to a customer with no country. Exempt sales go in other boxes, so check each one.
 - **Taxed through the OSS return.** Sales taxed at another EU country's rate are not in the UStVA boxes. **Open the OSS return** shows them.
 
+### A period you have already filed
+
+For a month or quarter you have marked as filed, the UStVA shows the boxes as they were on that day, and says so above them: "As filed on" with the date. If you sent a corrected return since, it shows the boxes of that one and names both days. An invoice you change or answer afterwards does not move these figures. It is named on the VAT return, where you can prepare the corrected return: choose **Open the VAT return**. The CSV and the PDF carry the same line.
+
+- A quarter with filed months in it is sorted as of today, and says that too.
+- Returns filed before Softbooq kept the boxes are sorted as of today.
+- **In no box when it was filed** lists documents that still needed an answer from you on that day.
+
+### Expenses
+
 Expenses count as ordinary input VAT, in box 66. An expense cannot be marked as reverse charge, so enter a reverse-charge purchase as a supplier bill.
 
 ## The OSS return
@@ -56,7 +66,7 @@ With it on, an invoice to a customer in another EU country with no valid VAT num
 
 ### Read the return
 
-Open **Reports → Financial statements → OSS return** and choose the year and quarter. There is one row per country and rate, with the **Net**, the **VAT** and the number of **Documents**. Open a row to see its invoices.
+Open **Finance → Accounting → Tax filings**, choose **OSS return**, then the year and quarter. There is one row per country and rate, with the **Net**, the **VAT** and the number of **Documents**. Open a row to see its invoices.
 
 Above the table, **EU distance sales** shows this year's sales to consumers in other EU countries against the 10,000 EUR threshold: whether you are below it, and may tax those sales at your own rate, or over it, and must tax them at each country's rate.
 

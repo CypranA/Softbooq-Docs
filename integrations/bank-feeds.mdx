@@ -1,52 +1,74 @@
 ---
-title: Bank Feeds
+title: Bank feeds
 description: Bring your bank transactions into Softbooq and match them to invoices and bills
 icon: building-columns
 ---
 
-Bank feeds bring your bank account's transactions into Softbooq every few hours, so you can match each payment to the invoice, bill or expense it settles. Banks across the SEPA countries and the UK connect through Enable Banking. If you would rather not connect your bank, you can upload a statement file instead.
+There are two ways to bring your bank transactions into Softbooq, so you can match each payment to the invoice, bill or expense it settles:
 
-Bank feeds are part of Finance, on every plan.
+- **Upload a statement file.** It works with any bank in any country and needs no setup.
+- **Connect the bank automatically.** Transactions arrive every few hours. This works for banks in the EU and the EEA (Iceland, Liechtenstein and Norway), through Enable Banking, and takes some setup. What counts is the country of the bank, not of your company.
 
-## Before you start: your Enable Banking app
+Both are part of Finance, on every plan.
 
-Softbooq connects to your bank through your own Enable Banking application. Enable Banking bills you for it directly.
+## Upload a statement
+
+In **Finance → Accounting → Bank reconciliation**, choose **Upload statement** and pick what your bank gives you: CSV, Excel, PDF, OFX, QIF, CAMT.053, MT940, Norma 43 (Spain) or CFONB 120 (France).
+
+- **Several files at once.** Choose them together, or the ZIP file your bank gives you. Softbooq reads which of your accounts each file belongs to and shows you the list. Nothing is taken in until you agree.
+- **A PDF with a password.** Type the password when Softbooq asks. It opens the file once and is not kept.
+- **Payments the bank has not booked yet** are left out, and the import says how many. They come with a later statement, once they are booked.
+- **The same file twice** does no harm. A line that is already there is not added again.
+
+## Connect the bank automatically
+
+Softbooq reads your bank through your own application at Enable Banking, a Finnish provider. Reading your own accounts needs no contract there. Enable Banking counts it as evaluation use and can end it with written notice. For more than that you need a contract with them, which they bill.
+
+You need permission to manage Finance.
 
 <Steps>
-  <Step title="Register an application at Enable Banking">
-    In Enable Banking's control panel, register an application. It gives you an application ID and a private key file.
-  </Step>
   <Step title="Open Settings → Banking → Bank feeds">
-    Under **Enable Banking - API credentials**, choose the **Environment** (**Production** for your real bank, **Sandbox** to try it out).
+    Follow **Control panel** to Enable Banking and register a **Production** application there. Let your browser make the key.
   </Step>
-  <Step title="Enter your credentials">
-    Paste the **App ID**, and the whole private key file into **RSA Private Key (PEM)**, including its BEGIN and END lines. Choose **Save credentials**, then **Test credentials** to check them.
+  <Step title="Copy what the form asks for">
+    **What the form at Enable Banking asks for** lists every value with a **Copy** button. The most important one is the return address: `https://app.softbooq.com/banking/callback`. After you approve access, your bank sends you back through it. Without it no bank can be connected.
+  </Step>
+  <Step title="Keep the file your browser downloads">
+    When you press **Register**, your browser downloads one file. Its name ends in `.pem`. It is the key to your application, so keep it safe and send it to nobody.
+  </Step>
+  <Step title="Link your accounts at Enable Banking">
+    Still in the control panel, choose **Activate by linking accounts** and link every business account you want in Softbooq.
+  </Step>
+  <Step title="Choose the key file in Softbooq">
+    Under **Key file from Enable Banking**, choose the downloaded file. It fills in the **App ID** and the **RSA private key**. Choose **Save credentials**, then **Test credentials**. The test also tells you if the return address is missing in your application.
   </Step>
 </Steps>
 
-<Frame caption="Your own Enable Banking credentials come first. Connect Bank is available once they are saved.">
-  <img src="/images/erp/bank-feeds.jpg" alt="Settings, Banking, Bank Feeds: the Enable Banking API credentials card with its three setup steps, the Sandbox and Production choice, and the App ID and RSA Private Key fields" />
+<Frame caption="Every value the form at Enable Banking asks for, ready to copy. The key file fills in both fields.">
+  <img src="/images/erp/bank-feeds.jpg" alt="Settings, Banking, Bank feeds: the values to copy for the Enable Banking form, starting with the return address, and the field for the key file" />
 </Frame>
 
-You need permission to manage Finance to change these.
-
-## Connect a bank account
+### Connect a bank account
 
 <Steps>
-  <Step title="Choose Connect Bank">
+  <Step title="Choose Connect bank">
     In **Add a bank account**, pick the **Country** and your bank.
   </Step>
   <Step title="Choose Authorise">
     You are sent to your bank to approve access. The access is read-only: Softbooq can see transactions but cannot make payments.
   </Step>
-  <Step title="Choose the GL Account">
-    Pick the account in your chart of accounts that this bank account posts to.
+  <Step title="Say which account it is">
+    Pick the account in Softbooq that this bank account belongs to.
   </Step>
 </Steps>
 
 The first sync brings in the last 30 days. After that, new transactions arrive every 6 hours. You can also sync at any time with the sync button next to the connection, or **Sync** in Finance.
 
-Your bank's approval lasts 90 days. After that, connect the account again to keep transactions coming.
+Your bank decides how long your approval lasts, at most banks up to 180 days. Softbooq reminds you 14 days before it ends. Then connect the account again to keep transactions coming.
+
+### Disconnect
+
+Disconnecting stops new transactions from coming in and ends the access at Enable Banking. If another account of the same bank is still connected through the same approval, the access ends when you disconnect the last one. Transactions already imported stay.
 
 ## Match transactions
 
@@ -57,14 +79,6 @@ Transactions land in **Finance → Accounting → Bank feeds**, where you can fi
 - **Exclude** takes a transaction out of reconciliation, such as a transfer between your own accounts. **Put back in reconciliation** brings it back
 
 Every night, Softbooq matches what it can by itself. **Accounting → Bank feeds** shows those matches with how sure Softbooq was, so you can **Confirm** or **Unmatch** each one, link the rest with **Match**, and use **Run auto-match** whenever you like. **Needs review** counts the matches Softbooq was least sure of.
-
-## Upload a statement instead
-
-In **Finance → Accounting → Reconciliation**, choose **Upload Statement** and pick a file from your bank: CSV, CAMT.053, MT940, OFX or QIF. You then match its transactions on the same screen.
-
-## Disconnect
-
-Disconnecting stops new transactions coming in. Transactions already imported stay. To withdraw the access at your bank too, do it in your online banking.
 
 ## See also
 
