@@ -13,9 +13,19 @@ Setting this up needs permission to manage settings, which Admins have.
 In **Settings → Business → Tax & VAT**, under **E-invoicing (EU)**:
 
 - **Embed e-invoice XML in invoice PDFs** puts a Factur-X / ZUGFeRD e-invoice inside each invoice PDF, so the file is readable by a person and by accounting tools such as Lexware and sevdesk. It applies to invoices in euros, with no sign-up and no fee.
-- **E-invoice format**: **Automatic (recommended)** uses Factur-X for domestic invoices and EN 16931 for cross-border EU invoices. Choose **XRechnung (German public sector / B2G)** only when you invoice German public bodies; those invoices also need the buyer's Leitweg-ID.
+- **E-invoice format**: **Automatic (recommended)** uses Factur-X for domestic invoices and EN 16931 for cross-border EU invoices. **XRechnung (German public sector / B2G)** here goes to every customer. For one customer, use their record instead.
 
 The e-invoice file of any invoice can also be downloaded from the invoice with **E-invoice (UBL)**.
+
+### One customer, another format
+
+Where you or the customer are in Germany, the customer's form has its own **E-invoice format**: **As the workspace**, **ZUGFeRD** or **XRechnung**.
+
+- **XRechnung** also needs the customer's **Buyer reference**: any text they give you, such as an order number or a cost centre. The invoice names what is missing before the XRechnung can be made, and until then it goes in your usual format. If your workspace sends XRechnung to everyone, the PDF goes without an e-invoice until the details are there.
+- **ZUGFeRD** on the customer counts even when your workspace sends XRechnung to everyone else.
+- A customer marked as **Public body (Behörde)** always gets an XRechnung and needs its Leitweg-ID. The choice is not shown for them.
+
+You can also ask the assistant. It prepares the change, and you check the old and the new value before you save.
 
 ## What the law in your country asks
 
