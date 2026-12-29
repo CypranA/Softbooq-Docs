@@ -16,6 +16,7 @@ Both are part of Finance, on every plan.
 In **Finance → Accounting → Bank reconciliation**, choose **Upload statement** and pick what your bank gives you: CSV, Excel, PDF, OFX, QIF, CAMT.053, MT940, Norma 43 (Spain) or CFONB 120 (France).
 
 - **Several files at once.** Choose them together, or the ZIP file your bank gives you. Softbooq reads which of your accounts each file belongs to and shows you the list. Nothing is taken in until you agree.
+- **An account that is not in Softbooq yet.** Press **Add this account** under the list. The number and the currency come from the file, you give it a name. If the file starts with money your books do not have, Softbooq takes you to your opening balances, or prepares a journal entry for the day before. You say where the money came from and post it.
 - **A PDF with a password.** Type the password when Softbooq asks. It opens the file once and is not kept.
 - **Payments the bank has not booked yet** are left out, and the import says how many. They come with a later statement, once they are booked.
 - **The same file twice** does no harm. A line that is already there is not added again.
@@ -65,6 +66,24 @@ You need permission to manage Finance.
 The first sync brings in the last 30 days. After that, new transactions arrive every 6 hours. You can also sync at any time with the sync button next to the connection, or **Sync** in Finance.
 
 Your bank decides how long your approval lasts, at most banks up to 180 days. Softbooq reminds you 14 days before it ends. Then connect the account again to keep transactions coming.
+
+#### Statements by email
+
+Your workspace has an address for bank statements. You find it in the upload window, under the file field, with a button to copy it. If your bank can email statements, give it this address. You can also forward an email that has a statement attached.
+
+A file that arrives this way waits. Softbooq adds nothing to your books until you agree:
+
+1. **Finance → Accounting → Reconciliation** says how many statement files came by email. People who may import statements also get a notification.
+2. Choose **Look at them**. For each file you see who sent it, when it arrived, and the account it belongs to.
+3. Take the files in, or put away the ones you do not want.
+
+If a PDF has a password, you type it there. It is used once and not kept. A file whose lines you already uploaded is shown as already taken in, and no line is added twice.
+
+Softbooq deletes a file 30 days after you take it in or put it away. A file nobody opens is deleted after 180 days. The transactions stay in your books.
+
+### When a statement is missing
+
+At the start of a month, Softbooq looks at the accounts you fill with statement files. If last month's statement is not in yet, it tells you once and shows a line in **Reconciliation**. You can turn this off for one account: edit the bank account and switch off **Tell me when a statement is missing**.
 
 ### Disconnect
 
