@@ -101,11 +101,27 @@ Disconnecting stops new transactions from coming in and ends the access at Enabl
 
 ## Match transactions
 
-Transactions land in **Finance → Accounting → Bank feeds**, where you can filter them as **Unmatched**, **Auto-matched**, **Matched** or **Excluded**:
+Transactions land in **Finance → Accounting → Bank feeds**, where you can filter them as **Unmatched**, **Proposed**, **Matched** or **Excluded**. **Proposed** means Softbooq found a match and waits for your yes. It counts as matched once you confirm it.
 
-- **Match** links a transaction to the record it pays, then **Confirm match**
-- **Unmatch** undoes a match
+- **Match** opens **Find match** for the transaction
+- **Unmatch** undoes a match. If the transaction paid a document, the payment is taken back with it. Softbooq first names each document and amount
 - **Exclude** takes a transaction out of reconciliation, such as a transfer between your own accounts. **Put back in reconciliation** brings it back
+
+### Find match
+
+The same window opens in **Bank feeds** and in **Reconciliation**. It offers three ways:
+
+- **What does this line pay?** lists the open invoices, bills and approved expenses that fit. Choose a bill and confirm, and the bill is paid with this transaction. A document in another currency is shown, but you cannot choose it
+- **Already in your books** lists the entries on this bank account that no transaction has shown yet
+- **Not in your books yet?** records a fee or interest, and matches the transaction to it
+
+### Undo a match
+
+**Unmatch** in **Bank feeds** and **Undo match** in **Reconciliation** do the same. They take back the match and every payment the transaction made. Each reversal carries the date of its payment.
+
+If the month is closed, the VAT return is filed, or a credit was used since, nothing is changed. Softbooq tells you what to do first.
+
+### Automatic matching
 
 Every night, Softbooq matches what it can by itself. **Accounting → Bank feeds** shows those matches with how sure Softbooq was, so you can **Confirm** or **Unmatch** each one, link the rest with **Match**, and use **Run auto-match** whenever you like. **Needs review** counts the matches Softbooq was least sure of.
 
