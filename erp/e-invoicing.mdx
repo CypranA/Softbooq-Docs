@@ -49,7 +49,21 @@ To stop sending, set **Route** back to **Do not send - e-invoices stay downloada
 
 ## Countries with an official e-invoicing system
 
-In Nigeria (FIRS), Kenya (KRA eTIMS), Ghana (GRA E-VAT), Italy (SdI) and Poland (KSeF), the law sets the route, so there is nothing to choose. Softbooq does not submit invoices to these authorities yet. **Sending e-invoices** and each invoice say so under **Official e-invoicing**: if your business must submit its invoices, do it through the authority's own system. Your invoices are issued, kept and downloadable in Softbooq as usual, and nothing is marked as failed.
+In Nigeria (NRS, formerly FIRS), Kenya (KRA eTIMS), Ghana (GRA E-VAT), Italy (SdI) and Poland (KSeF), the law sets the route, so there is nothing to choose.
+
+### Nigeria
+
+<Note>
+  **Beta.** Softbooq sends your invoices and credit notes to the NRS only after you have connected your own NRS keys. No invoice has been through the NRS's live clearance yet, so your first ones may need our help.
+</Note>
+
+In **Settings → Business → Tax & VAT**, under **Sending e-invoices**, enter the business ID, service ID, API key and API secret from your NRS e-invoicing dashboard, and add the crypto keys file you download there. From then on, each invoice you issue is sent to the NRS, and its email waits until the NRS has cleared it. If something does not work, choose **Something not working? Contact support** in the same place.
+
+Without your keys, nothing is sent. Invoices issued before you connected are not sent either. Open one to send it.
+
+### Kenya, Ghana, Italy and Poland
+
+Softbooq does not submit invoices to these authorities yet. **Sending e-invoices** and each invoice say so under **Official e-invoicing**: if your business must submit its invoices, do it through the authority's own system. Your invoices are issued, kept and downloadable in Softbooq as usual, and nothing is marked as failed.
 
 ## See also
 

@@ -61,6 +61,17 @@ Under **Outbound stock push**, **Auto-push on** sends the quantity you hold in S
 - **Fulfil**: open a paid Shopify order in Sales & POS and use **Fulfill in Shopify**. Add the **Tracking #**, **Carrier** and **Tracking URL** if you have them, then choose **Mark as Fulfilled**. Shopify notifies the customer with the tracking details.
 - **Return**: processing a return on a Shopify order records the returned items in Shopify and puts them back in stock there. Refund the money itself in Shopify. Items count as restocked in Softbooq only when Shopify says they were restocked.
 
+## Gift cards and store credit
+
+- **When you sell one**: a gift card is not turnover yet. It is money you owe to whoever holds the card, and it stands in your books on the account for customer credit (**2360 Customer Credits** in the standard chart).
+- **When an order is paid with one**: what was paid by gift card or with store credit is taken off that account, and the rest is booked as money in your bank. If Shopify has not said how much of each it was, Softbooq asks again with every sync for 3 days. Until then the payment is not booked, and your Dashboard says so.
+- **When you refund to one**: money that Shopify puts back on a gift card, or gives as store credit, is owed to the customer. Money that goes back to the customer's bank card leaves your bank.
+- **When a gift card itself is returned**: it is no longer owed, and your turnover stays as it was. The same is true when you take it back yourself in **Sales > Returns**. Shopify does not tell Softbooq whether a card was used, so check that first.
+
+If Shopify does not say how much of a refund belongs to a gift card, or whether a payment was store credit, Softbooq does not guess. Your Dashboard lists the order, and you book it yourself. Select **Done** when you have. With cash accounting, this also applies to every gift card that is returned.
+
+Softbooq counts the VAT of a gift card when it is used. If your cards can only be used at one VAT rate and in one country, it is due when they are sold. Ask your tax adviser.
+
 ## Sync conflicts
 
 If a product or customer was edited in Softbooq after the last sync and Shopify then sends a different value, Softbooq does not overwrite your edit. The **Sync conflicts** panel lists each one, with the field, its value **In ERP** and its value **From Shopify**. Choose **Use Shopify** or **Keep ERP** for each.

@@ -73,13 +73,23 @@ Your workspace has an address for bank statements. You find it in the upload win
 
 A file that arrives this way waits. Softbooq adds nothing to your books until you agree:
 
-1. **Finance → Accounting → Reconciliation** says how many statement files came by email. People who may import statements also get a notification.
+1. **Finance → Accounting → Reconciliation** says how many statement files are waiting. People who may import statements also get a notification.
 2. Choose **Look at them**. For each file you see who sent it, when it arrived, and the account it belongs to.
 3. Take the files in, or put away the ones you do not want.
 
 If a PDF has a password, you type it there. It is used once and not kept. A file whose lines you already uploaded is shown as already taken in, and no line is added twice.
 
 Softbooq deletes a file 30 days after you take it in or put it away. A file nobody opens is deleted after 180 days. The transactions stay in your books.
+
+#### A statement in the invoice inbox
+
+A file in a bank's own format (CAMT, MT940, OFX, Norma 43 or CFONB 120) that is sent to your address for invoices never becomes an invoice. It waits with your bank statements as soon as it arrives, and the window says **Came to your invoice address**.
+
+A PDF, a CSV or an Excel file stays in the invoice inbox, because a supplier can send the same. You can move it. Softbooq marks a document with **This looks like a bank statement** when it can read it as a statement and finds the number of one of your bank accounts in it. Choose **Move to bank statements**. For any other document that is a statement, open it and use the same link above the file, or choose it under **More actions** in the **Other** list.
+
+The file then waits with your other statements. **Undo** brings it back, and so does **Move to the invoice inbox** beside the file. An invoice that arrived at the address for statements goes to the invoice inbox the same way.
+
+Only people who may manage finance can move a statement. In an email that also brought invoices, the invoices stay where they are. The original email then opens only for people who may manage finance, because the statement is in it.
 
 ### When a statement is missing
 
