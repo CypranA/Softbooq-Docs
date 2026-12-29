@@ -42,7 +42,9 @@ Sales at 0 % go to 4290, exempt sales to 4100, and reverse-charge sales to 4200.
 
 ## The DATEV export
 
-Your tax adviser imports your journal into DATEV. Open **Finance → Accounting → Journal entries**, choose the period, and choose **Export DATEV (EXTF)**. Softbooq writes every posted entry of the period into one file, `DATEV-Buchungsstapel-<date>.csv`, in DATEV's EXTF booking-batch format.
+Your tax adviser imports your journal into DATEV. Open **Finance → Accounting → Journal entries**, choose the period, and choose **Export DATEV (EXTF)** (it may be under **More**). You can also start from **Reports → Financial statements**: in the **Export** menu, choose **DATEV (opens the journal)**, and the journal opens with the report's period. Or press **Ctrl K** and type DATEV.
+
+Softbooq writes every posted entry of the period into one file, `DATEV-Buchungsstapel-<date>.csv`, in DATEV's EXTF booking-batch format. A search or a filter in the journal does not change the file; only the CSV export follows it. If the button is grey, the line under it says why, for example because the period has no posted entries.
 
 What the file carries:
 
