@@ -63,6 +63,33 @@ If what you ask for already has a place in Softbooq (customers, invoices, stock)
 
 **Import / Export** at the top of a list brings in a CSV or Excel file, or downloads the list as **CSV** or **Excel**. **Edit list**, **Make it a record type** and **Delete list** are under **More** (**...**).
 
+### Work an amount out
+
+A list under **More** (**...**) > **Make it a record type** gets stages, versions and more kinds of fields. A number, an amount or a date in it can be worked out from the other fields of the same record, for example kilometres x price per kilometre. Choose **By a calculation** at the field, put the calculation together, and look at the examples before you save it. Type a number to add a fixed amount, for example 45 for the call-out: it counts in the currency of the field. When a part is empty, the result stays empty too, and nobody can type over it.
+
+### Make invoices from a list
+
+A record type can carry an invoice action: open **Actions and notices**, add **Make an invoice**, and choose the field with the customer and the field with the price. The lines can also come from another list, such as the hours of a job.
+
+**Day of service** is the date field that says when the work was done, such as the day of a trip or a visit. Softbooq prints it on the line and takes the period of the invoice from it. A list often has other dates too, such as a birth date or the end of a lease, so Softbooq never picks one by itself. When you choose none, it asks you for the period.
+
+Then press **Make invoices** above the list. You see each customer with their records that no invoice has yet. A record that is on an invoice already is not offered again.
+
+1. Say **which stage is ready**, when the list has stages. Softbooq asks once and remembers it, so an appointment that did not take place is never billed. You can change the stage at the top. With **Every stage** nothing is ticked by itself, and each record shows its stage.
+2. Look at the **VAT** in each customer's row. A product or service with its own VAT keeps it. For the other lines, Softbooq takes the VAT of this customer's own last invoice from this list. A customer without one says **VAT: choose**: one choice above fills all of them, and it never changes a customer who has their own. Open a customer to choose another VAT just for them.
+3. Leave the customers ticked who should get an invoice. A customer whose draft could not be issued is not ticked, and the page says what is missing, for example the address.
+4. Press **Make drafts**, which shows the total with VAT. Each customer gets one draft with a line for each record. A draft has no number, nothing is sent, and nothing is in the books. Keep the page open while they are made.
+5. Check the drafts. Were they made by mistake, delete them all together on the same page. Their records can then be billed again.
+6. Press **Issue and send** in Invoices. Each invoice gets its number and goes to the customer by email with its PDF. Customers without an email address are named, and so is every invoice whose email did not go.
+
+**Make bills** does the same for what you owe a supplier for the records of a list, such as the share of a practitioner. It remembers its own stage. The VAT and the bill number stand on the supplier's own bill, so you enter them when it is there.
+
+### Take a deposit on a record
+
+For work that is paid in part before it is done, open the record and press **Raise a deposit**. Choose the VAT and a percentage or an amount. Softbooq makes a draft deposit invoice, which you check and send like any other. The record shows its deposits and what is still to invoice.
+
+When you later invoice the record, the deposit is already ticked under **Deposits** on the invoice and comes off the amount due with its VAT. Untick it to keep it for the next invoice. The invoice for the rest of the work has to show every deposit, because the VAT on it would be owed twice otherwise, so there it cannot be unticked.
+
 ---
 
 ## See also
