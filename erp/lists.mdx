@@ -51,7 +51,7 @@ Use **Share** to let the whole workspace see the list, or choose people who may 
 
 In the AI chat, the assistant can make a list for you, add rows and change cells, using your own rights. Every change it makes shows as a card with **Open list** and **Undo**, which takes back exactly what it did, never a later change by a person. When a row is money you spent, it offers to record it as an expense too, only if you say yes. Ask it for the total of part of a list, such as what is unpaid: the app adds it up, the assistant does not.
 
-It can also prepare what you do in the grid itself: remove rows, rename, hide or delete a column, add an option to a status column, add a column, or rename the list. Each one comes as a card that names what changes, and the rows it removes, and nothing happens until you press **Confirm** in Lists. The same rules apply as in the grid: rows are removed by the list's owner and its editors; columns and the name are changed by its owner or an Admin. A record type's fields change in its draft, so the assistant points you to the list instead.
+It can also prepare what you do in the grid itself: remove rows, rename, hide or delete a column, add an option to a status column, add a column, or rename the list. Each one comes as a card that names what changes, and the rows it removes, and nothing happens until you press **Confirm** in Lists. The same rules apply as in the grid: rows are removed by the list's owner and its editors; columns and the name are changed by its owner or an Admin. A record type has more to it, see **Change a list by saying so** below.
 
 If what you ask for already has a place in Softbooq (customers, invoices, stock), the assistant does it there instead of making a list.
 
@@ -73,6 +73,23 @@ A calculation can also use a **total of another list** that links to this one: h
 - When something would be divided by 0, the field says so.
 - You cannot sort or filter by it, and it is not added up under the list.
 - An invoice, a booking and a notice cannot take it, because it can change after they are made.
+
+### Change a list by saying so
+
+A record type that is in use changes in the AI chat too. Say what should be different: "from January a kilometre costs 1.35", "we also need the toll", "call the note Remarks", "take the note out". One request can hold several changes.
+
+1. The assistant works the change out against your list and tries it on the records you have. The card shows each field that changes, some of your records with the result of today and the new one, and how many records come out different. Nothing has changed yet.
+2. When a number in a calculation moves, press **Review and confirm** and choose for which records it counts:
+   - **From a day on**: records before that day keep the old number. If the list has several date fields, say which one counts.
+   - **Only for records entered from now on**: the ones there are keep the old number, whatever their day.
+   - **For all records**: the old ones are worked out again too. The window says how many of them are on an invoice or in the books already. The invoice and the entry stay as they are.
+3. Press **Confirm**. The list, its form and its totals change together. A field that was taken out is only hidden: what stands in it is kept, and it can be brought back.
+
+A number that goes by the day gets a field of its own, such as **Price per km**, which fills itself. Next year you only say the new price and the day.
+
+A field that a document, a notice or another list's total still needs is not taken out: the assistant says what needs it. Whoever may not publish the list saves the change for an Admin. If somebody has unpublished changes to the list, those come first.
+
+If you ask for a list and there is one of that name already, the assistant asks whether to change it or to make a second one.
 
 ### Make invoices from a list
 
